@@ -1,5 +1,7 @@
 import os 
 import shutil 
+from tkinter import *
+from tkinter import filedialog
 
 FILE_CATEGORIES = {
     "Images": [".jpg", ".jpeg", ".png", ".gif", ".bmp", ".tiff"],
@@ -10,8 +12,8 @@ FILE_CATEGORIES = {
     "Data": [".csv", ".json", ".xml"],
     "Others": []
 }
-
-def organize_files(directory):
+directory=""
+def organize_files():
 
     if not os.path.isdir(directory):
         print(f"Error {directory} is not a valid directory")
@@ -41,15 +43,30 @@ def organize_files(directory):
         if not file_moved:
             shutil.move(file_path, os.path.join(directory, "Others", filename))
 
+    
     print(f"All files in the {directory} are successfully organized")
 
 
-def main():
+def select_directory():
+    path=filedialog.askdirectory()
 
-    path=input("Enter path of the directory")
-    organize_files(path)
+    if path :
+        global directory
+        directory=path 
+    else:
+        print("No directory is selected")
 
 
-if __name__== "__main__":
-    main()  
+root=Tk()
+
+root.title("File Organizer")
+select=Button(root,text="select file",command=select_directory)
+select.pack()
+organize=Button(root,text="Organize",command=organize_files)
+organize.pack()
+
+root.mainloop()
+
+
+
 
